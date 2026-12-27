@@ -71,7 +71,7 @@ body {
 }
 .nav-link:hover::after { transform: scaleX(1); }
 
-#site-nav { transition: box-shadow .3s ease, background .3s ease; }
+#site-nav { transition: none; }
 #site-nav.scrolled { box-shadow: 0 10px 34px -18px rgba(16,35,27,.35); }
 
 .card {

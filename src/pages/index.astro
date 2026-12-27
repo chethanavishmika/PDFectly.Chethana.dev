@@ -109,15 +109,19 @@ const faqs = [
     </script>
     <style is:inline>
       .js-anim [data-hero], .js-anim #hero-shot, .js-anim .float-chip, .js-anim [data-reveal] { opacity: 0; }
+      /* Nav is fixed + solid from the very first paint (before the main CSS
+         loads), so it never animates or jumps on refresh. */
+      html { scrollbar-gutter: stable; }
+      #site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: #fff; }
     </style>
   </head>
 
   <body>
     <!-- ================= NAV ================= -->
-    <header id="site-nav" class="fixed inset-x-0 top-0 z-50 bg-white/80 backdrop-blur-xl">
+    <header id="site-nav" class="fixed inset-x-0 top-0 z-50 bg-white">
       <div class="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#top" class="flex items-center" aria-label="PDFectly home">
-          <img src="/img/pdfectly-logo.svg" alt="PDFectly — DO PDFs. PERFECTLY." class="h-10 w-auto" width="690" height="170" />
+          <img src="/img/pdfectly-logo.svg" alt="PDFectly — DO PDFs. PERFECTLY." class="h-10 w-[162px] object-contain object-left" width="690" height="170" />
         </a>
         <nav class="hidden items-center gap-9 md:flex" aria-label="Main">
           <a class="nav-link" href="#features">Features</a>
