@@ -1,0 +1,374 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/inter-tight';
+import '../styles/global.css';
+
+const DOWNLOAD = 'https://github.com/chethanavishmika/PDFectly-releases/releases/latest';
+const SITE = 'https://pdfectly.chethana.dev/';
+const title = 'PDFectly — Free PDF Reader & Editor for Windows';
+const description =
+  'PDFectly is a fast, free PDF reader and editor for Windows. Edit, annotate, convert to Word/Excel/PowerPoint/images, merge, split, compress and sign PDFs. No sign-up, no watermarks, no cloud.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'PDFectly',
+  operatingSystem: 'Windows',
+  applicationCategory: 'UtilitiesApplication',
+  description,
+  url: SITE,
+  downloadUrl: DOWNLOAD,
+  author: { '@type': 'Person', name: 'Chethana Vishmika', url: 'https://chethana.dev' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const features = [
+  {
+    title: 'Edit & annotate',
+    text: 'Fix text, highlight, draw, add notes and mark up any PDF right inside the editor — every change is undoable.',
+    icon: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z',
+  },
+  {
+    title: 'Convert anywhere',
+    text: 'Turn PDFs into Word, Excel, PowerPoint or images — and turn documents and images back into clean PDFs.',
+    icon: 'M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4',
+  },
+  {
+    title: 'Merge & split',
+    text: 'Combine several PDFs into one file, or split a big document into exactly the pages you need.',
+    icon: 'M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M12 8v8M9 12h6',
+  },
+  {
+    title: 'Compress',
+    text: 'Shrink large PDFs down to an email-friendly size while keeping the pages looking crisp.',
+    icon: 'M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5M3 8l6 6M21 8l-6 6M3 16l6-6M21 16l-6-6',
+  },
+  {
+    title: 'Sign documents',
+    text: 'Add your signature and finish forms without printing a single page or uploading anything.',
+    icon: 'M3 17c3-6 5-9 7-9 1.5 0 1 4 3 4 2.5 0 3-5 5-5M3 21h18',
+  },
+  {
+    title: 'Private by design',
+    text: 'Your files never leave your computer. No account, no uploads, no cloud — just open and work.',
+    icon: 'M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3zM9.5 12l2 2 3.5-4',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Is PDFectly really free?',
+    a: 'Yes. PDFectly is free to download and use, with no sign-up and no watermarks on your documents.',
+  },
+  {
+    q: 'Which computers does it run on?',
+    a: 'PDFectly is a Windows app. Download the installer from the latest release and run it — that is all the setup there is.',
+  },
+  {
+    q: 'Do my PDFs get uploaded anywhere?',
+    a: 'No. PDFectly works locally on your computer. There is no cloud and no account, so your documents stay with you.',
+  },
+  {
+    q: 'What can I do with it?',
+    a: 'Read, edit and annotate PDFs, convert them to Word, Excel, PowerPoint or images, merge, split and compress files, and sign documents.',
+  },
+  {
+    q: 'How do I get updates?',
+    a: 'The download button on this page always points to the latest release, so you can grab the newest version any time.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={SITE} />
+    <link rel="icon" type="image/webp" href="/img/pdfectly-icon.webp" />
+    <meta name="theme-color" content="#07984b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDFectly" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={SITE} />
+    <meta property="og:image" content={`${SITE}img/pdfectly-cover.webp`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE}img/pdfectly-cover.webp`} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+
+  <body>
+    <!-- ================= NAV ================= -->
+    <header id="site-nav" class="fixed inset-x-0 top-0 z-50 bg-white/80 backdrop-blur-xl">
+      <div class="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5 sm:px-8">
+        <a href="#top" class="flex items-center" aria-label="PDFectly home">
+          <img src="/img/pdfectly-logo.svg" alt="PDFectly — DO PDFs. PERFECTLY." class="h-10 w-auto" width="690" height="170" />
+        </a>
+        <nav class="hidden items-center gap-9 md:flex" aria-label="Main">
+          <a class="nav-link" href="#features">Features</a>
+          <a class="nav-link" href="#convert">Convert</a>
+          <a class="nav-link" href="#privacy">Privacy</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href={DOWNLOAD} class="btn-primary hidden px-6! py-2.5! text-sm sm:inline-flex">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+            Download free
+          </a>
+          <button id="menu-btn" class="grid h-11 w-11 place-items-center rounded-full border border-black/10 bg-white md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="hidden border-t border-black/5 bg-white px-6 py-4 backdrop-blur-xl md:hidden" aria-label="Mobile">
+        <div class="flex flex-col gap-1 text-base font-medium">
+          <a class="rounded-xl px-3 py-2.5 hover:bg-[#e9f9f0]" href="#features">Features</a>
+          <a class="rounded-xl px-3 py-2.5 hover:bg-[#e9f9f0]" href="#convert">Convert</a>
+          <a class="rounded-xl px-3 py-2.5 hover:bg-[#e9f9f0]" href="#privacy">Privacy</a>
+          <a class="rounded-xl px-3 py-2.5 hover:bg-[#e9f9f0]" href="#faq">FAQ</a>
+          <a class="btn-primary mt-2 justify-center" href={DOWNLOAD}>Download free for Windows</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ================= HERO ================= -->
+      <section id="hero" class="hero-glow relative overflow-hidden pt-[72px]">
+        <div class="dot-grid pointer-events-none absolute -left-24 top-36 h-72 w-72" aria-hidden="true"></div>
+        <div class="dot-grid pointer-events-none absolute -right-24 top-64 h-72 w-72" aria-hidden="true"></div>
+
+        <div class="relative mx-auto max-w-6xl px-5 pb-16 pt-14 text-center sm:px-8 sm:pt-20">
+          <p data-hero class="chip mx-auto py-1.5! text-sm text-[#07984b]">
+            <span class="h-2 w-2 rounded-full bg-[#2fd574]"></span>
+            <span data-version>Free for Windows</span>
+          </p>
+
+          <h1 data-hero class="font-display mx-auto mt-7 max-w-3xl text-[2.9rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+            DO PDFs.<br /><span class="grad-text">PERFECTLY.</span>
+          </h1>
+
+          <p data-hero class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#3d554a] sm:text-xl">
+            A fast, free PDF reader &amp; editor for Windows. Edit, convert, merge, split,
+            compress and sign — right on your computer.
+          </p>
+
+          <div data-hero class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+            <a href={DOWNLOAD} class="btn-primary text-base">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+              Download for Windows
+            </a>
+            <a href="#features" class="btn-ghost text-base">See what it does</a>
+          </div>
+
+          <p data-hero class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-sm font-semibold text-[#3d554a]">
+            <span class="inline-flex items-center gap-1.5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#07984b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Free</span>
+            <span class="inline-flex items-center gap-1.5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#07984b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>No sign-up</span>
+            <span class="inline-flex items-center gap-1.5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#07984b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>No watermarks</span>
+            <span class="inline-flex items-center gap-1.5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#07984b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>No cloud</span>
+          </p>
+
+          <!-- App screenshot -->
+          <div id="hero-shot" class="relative mx-auto mt-14 max-w-4xl">
+            <div id="hero-shot-inner" class="window-frame text-left">
+              <img
+                src="/img/pdfectly-home.webp"
+                alt="PDFectly home screen with drag-and-drop area and tools for converting, compressing, merging and splitting PDFs"
+                width="1200" height="637" fetchpriority="high"
+                class="block h-auto w-full"
+              />
+            </div>
+            <span class="float-chip chip absolute -left-6 top-16 hidden lg:inline-flex" aria-hidden="true">Edit &amp; annotate</span>
+            <span class="float-chip chip absolute -right-8 top-32 hidden lg:inline-flex" aria-hidden="true">Convert</span>
+            <span class="float-chip chip absolute -left-10 bottom-24 hidden lg:inline-flex" aria-hidden="true">Merge &amp; split</span>
+            <span class="float-chip chip absolute -right-6 bottom-10 hidden lg:inline-flex" aria-hidden="true">Sign</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FEATURES ================= -->
+      <section id="features" class="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <p data-reveal class="text-sm font-bold uppercase tracking-[0.18em] text-[#07984b]">Features</p>
+          <h2 data-reveal class="font-display mt-3 text-3xl font-extrabold tracking-tight sm:text-[2.6rem] sm:leading-tight">
+            Everything your PDFs need,<br class="hidden sm:block" /> in one app
+          </h2>
+          <p data-reveal class="mt-4 text-lg text-[#3d554a]">
+            No juggling five websites and a dozen uploads. Open PDFectly and finish the job.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f, i) => (
+            <article data-reveal data-reveal-delay={(i % 3) * 0.08} class="card p-7">
+              <div class="icon-tile">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={f.icon} /></svg>
+              </div>
+              <h3 class="font-display mt-5 text-xl font-bold">{f.title}</h3>
+              <p class="mt-2 leading-relaxed text-[#3d554a]">{f.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- ================= CONVERT ================= -->
+      <section id="convert" class="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24">
+        <div data-reveal class="dark-panel overflow-hidden rounded-[2rem] px-6 py-12 text-white sm:px-12 sm:py-16">
+          <div class="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#2fd574]">Convert</p>
+              <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                PDF in. Anything out.<br />And back again.
+              </h2>
+              <p class="mt-4 max-w-md text-lg leading-relaxed text-white/75">
+                Convert PDFs to editable documents and images, or build a clean PDF from
+                your documents and pictures — all offline, all free.
+              </p>
+              <div class="mt-7 flex flex-wrap gap-2.5" aria-label="Supported conversions">
+                {['PDF → Word', 'PDF → Excel', 'PDF → PowerPoint', 'PDF → Images', 'Word → PDF', 'Images → PDF'].map((c) => (
+                  <span class="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold backdrop-blur">{c}</span>
+                ))}
+              </div>
+            </div>
+            <img
+              src="/img/pdfectly-cover.webp"
+              alt="PDFectly — DO PDFs. PERFECTLY. A fast, free PDF reader and editor for Windows"
+              width="1200" height="456" loading="lazy"
+              class="w-full rounded-2xl shadow-2xl shadow-black/40 ring-1 ring-white/20"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PRIVACY ================= -->
+      <section id="privacy" class="scroll-mt-24 bg-[#eef8f1] py-20 sm:py-24">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8">
+          <div class="mx-auto max-w-2xl text-center">
+            <p data-reveal class="text-sm font-bold uppercase tracking-[0.18em] text-[#07984b]">Privacy</p>
+            <h2 data-reveal class="font-display mt-3 text-3xl font-extrabold tracking-tight sm:text-[2.6rem] sm:leading-tight">
+              Your documents stay yours
+            </h2>
+            <p data-reveal class="mt-4 text-lg text-[#3d554a]">
+              Most PDF tools make you upload your files to someone else's server.
+              PDFectly never does.
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-5 md:grid-cols-3">
+            {[
+              { t: 'No sign-up', d: 'No account, no email, no password. Download it and start working in seconds.' },
+              { t: 'No watermarks', d: 'Your finished documents are clean — no stamps, no logos, no “made with” marks.' },
+              { t: 'No cloud', d: 'Everything happens locally on your Windows PC. Your files never leave your computer.' },
+            ].map((c, i) => (
+              <article data-reveal data-reveal-delay={i * 0.08} class="card p-7 text-center">
+                <div class="icon-tile mx-auto">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" /></svg>
+                </div>
+                <h3 class="font-display mt-5 text-xl font-bold">{c.t}</h3>
+                <p class="mt-2 leading-relaxed text-[#3d554a]">{c.d}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section id="how" class="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <p data-reveal class="text-sm font-bold uppercase tracking-[0.18em] text-[#07984b]">Get started</p>
+          <h2 data-reveal class="font-display mt-3 text-3xl font-extrabold tracking-tight sm:text-[2.6rem] sm:leading-tight">
+            Up and running in a minute
+          </h2>
+        </div>
+
+        <ol class="mt-12 grid gap-5 md:grid-cols-3">
+          {[
+            { n: '1', t: 'Download', d: 'Grab the free Windows installer from the latest release — one click, no sign-up.' },
+            { n: '2', t: 'Install', d: 'Run the installer and open PDFectly. No account or activation needed.' },
+            { n: '3', t: 'Drop a PDF', d: 'Drag your file in and edit, convert, merge, split, compress or sign it.' },
+          ].map((s, i) => (
+            <li data-reveal data-reveal-delay={i * 0.08} class="card relative overflow-hidden p-7">
+              <span class="font-display pointer-events-none absolute -right-2 -top-5 text-[6rem] font-extrabold leading-none text-[#e9f9f0]" aria-hidden="true">{s.n}</span>
+              <span class="relative grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-[#2fd574] to-[#07984b] font-display text-lg font-extrabold text-white shadow-lg shadow-emerald-600/30">{s.n}</span>
+              <h3 class="font-display relative mt-5 text-xl font-bold">{s.t}</h3>
+              <p class="relative mt-2 leading-relaxed text-[#3d554a]">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section id="faq" class="mx-auto max-w-3xl scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24">
+        <div class="text-center">
+          <p data-reveal class="text-sm font-bold uppercase tracking-[0.18em] text-[#07984b]">FAQ</p>
+          <h2 data-reveal class="font-display mt-3 text-3xl font-extrabold tracking-tight sm:text-[2.6rem] sm:leading-tight">
+            Questions, answered
+          </h2>
+        </div>
+
+        <div class="mt-10 flex flex-col gap-3.5">
+          {faqs.map((f, i) => (
+            <div data-reveal data-reveal-delay={i * 0.05} class="faq-item rounded-2xl border border-black/[0.08] bg-white">
+              <button class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded="false">
+                <span class="font-display text-[1.05rem] font-bold">{f.q}</span>
+                <svg class="faq-chevron shrink-0 text-[#07984b]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
+              </button>
+              <div class="faq-panel"><div>
+                <p class="px-6 pb-6 leading-relaxed text-[#3d554a]">{f.a}</p>
+              </div></div>
+            </div>
+          ))}
+        </div>
+
+        <p data-reveal class="mt-8 text-center text-[#3d554a]">
+          Still have a question? Email{' '}
+          <a href="mailto:pdfectly@gmail.com" class="font-semibold text-[#07984b] underline decoration-[#2fd574] decoration-2 underline-offset-4 hover:text-[#056b35]">pdfectly@gmail.com</a>
+        </p>
+      </section>
+
+      <!-- ================= FINAL CTA ================= -->
+      <section class="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+        <div data-reveal class="dark-panel relative overflow-hidden rounded-[2rem] px-6 py-16 text-center text-white sm:px-12">
+          <img src="/img/pdfectly-icon.webp" alt="" width="280" height="280" loading="lazy" class="mx-auto h-20 w-20 rounded-3xl shadow-2xl shadow-black/40" />
+          <h2 class="font-display mx-auto mt-7 max-w-xl text-3xl font-extrabold tracking-tight sm:text-5xl">
+            DO PDFs. <span class="text-[#2fd574]">PERFECTLY.</span>
+          </h2>
+          <p class="mx-auto mt-4 max-w-md text-lg text-white/75">
+            Free for Windows. No sign-up, no watermarks, no cloud.
+          </p>
+          <a href={DOWNLOAD} class="btn-primary mt-9 text-base">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+            Download PDFectly free
+          </a>
+          <p class="mt-5 text-sm text-white/60" data-version>Free for Windows</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t border-black/[0.06] bg-white">
+      <div class="mx-auto flex max-w-6xl flex-col items-center gap-7 px-5 py-12 text-center sm:px-8">
+        <img src="/img/pdfectly-logo.svg" alt="PDFectly" class="h-11 w-auto" width="690" height="170" loading="lazy" />
+        <nav class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-medium text-[#3d554a]" aria-label="Footer">
+          <a class="hover:text-[#07984b]" href="#features">Features</a>
+          <a class="hover:text-[#07984b]" href="#faq">FAQ</a>
+          <a class="hover:text-[#07984b]" href={DOWNLOAD}>Download</a>
+          <a class="hover:text-[#07984b]" href="mailto:pdfectly@gmail.com">pdfectly@gmail.com</a>
+        </nav>
+        <p class="text-sm leading-relaxed text-[#3d554a]">
+          Made by <a href="https://chethana.dev" class="font-semibold text-[#07984b] hover:underline">Chethana Vishmika</a>
+          · Also from the maker: <a href="https://alevelmind.com" class="font-semibold text-[#07984b] hover:underline">AlevelMind</a>
+        </p>
+        <p class="text-xs text-[#3d554a]/70">© {new Date().getFullYear()} PDFectly. Free PDF reader &amp; editor for Windows.</p>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>
