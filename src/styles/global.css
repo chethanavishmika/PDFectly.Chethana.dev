@@ -107,6 +107,20 @@ body {
   mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
 }
 
+/* From Uiverse.io by Gautammsharma - https://uiverse.io/Gautammsharma/perfect-insect-42
+   MIT License, Copyright (c) Gautammsharma (Gautam Sharma) */
+.hero-grid-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+    linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  background-size: 20px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%);
+}
+
 .window-frame {
   border-radius: 1.25rem; overflow: hidden; background: #fff;
   border: 1px solid rgba(16,35,27,.10);
