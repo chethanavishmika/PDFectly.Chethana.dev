@@ -268,6 +268,41 @@ const faqs = [
         </div>
       </section>
 
+      <!-- ================= INSIDE PDFECTLY (from README) ================= -->
+      <section id="inside" class="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <p data-reveal class="text-sm font-bold uppercase tracking-[0.18em] text-[#07984b]">Inside PDFectly</p>
+          <h2 data-reveal class="font-display mt-3 text-3xl font-extrabold tracking-tight sm:text-[2.6rem] sm:leading-tight">
+            Read. Edit. Organize. Convert.
+          </h2>
+          <p data-reveal class="mt-4 text-lg text-[#3d554a]">
+            Edit real text in place — font, size and colour included — and undo
+            absolutely everything, even page edits, crops and resizes.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { t: 'Read', items: ['Page thumbnails — click to jump, Shift/Ctrl-click to select several', 'Slideshow mode with arrow keys or Space', 'Dark mode for the whole app, dialogs included'] },
+            { t: 'Edit', items: ['Edit Text, Move Tool and Add Text', 'Brush with a colour pipette, images, links and attachments', 'Watermarks, page numbers, headers & footers, stamps and signatures'] },
+            { t: 'Organize pages', items: ['Rotate, delete and insert pages', 'Drag page cards into a new order', 'Crop, straighten, extend and resize with a live preview'] },
+            { t: 'Tools', items: ['PDF to Word, Excel, PowerPoint and PNG', 'Word and images back to PDF', 'Merge, split, compress and fill forms'] },
+          ].map((c, i) => (
+            <article data-reveal data-reveal-delay={i * 0.08} class="card p-7">
+              <h3 class="font-display text-xl font-bold">{c.t}</h3>
+              <ul class="mt-4 space-y-3 leading-relaxed text-[#3d554a]">
+                {c.items.map((item) => (
+                  <li class="flex gap-2.5">
+                    <svg class="mt-1 shrink-0 text-[#07984b]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" /></svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <!-- ================= PRIVACY ================= -->
       <section id="privacy" class="scroll-mt-24 bg-[#eef8f1] py-20 sm:py-24">
         <div class="mx-auto max-w-6xl px-5 sm:px-8">
@@ -278,7 +313,7 @@ const faqs = [
             </h2>
             <p data-reveal class="mt-4 text-lg text-[#3d554a]">
               Most PDF tools make you upload your files to someone else's server.
-              PDFectly never does.
+              PDFectly never does — no account, no telemetry, and it works fully offline.
             </p>
           </div>
 
