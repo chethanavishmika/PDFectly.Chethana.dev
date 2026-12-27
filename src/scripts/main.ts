@@ -81,6 +81,16 @@ document.querySelectorAll<HTMLElement>('.faq-item').forEach((item) => {
       document.querySelectorAll('[data-version]').forEach((el) => {
         el.textContent = `Latest release ${data.tag_name} · Free for Windows`;
       });
+      // Point every download button straight at the .exe installer so a
+      // click downloads the file instead of opening the GitHub releases page.
+      const exe = (data.assets || []).find(
+        (a: { name?: string }) => a.name?.toLowerCase().endsWith('.exe')
+      );
+      if (exe?.browser_download_url) {
+        document.querySelectorAll<HTMLAnchorElement>('[data-download]').forEach((el) => {
+          el.href = exe.browser_download_url;
+        });
+      }
     }
   } catch {
     /* offline / rate-limited — keep the default label */
