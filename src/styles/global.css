@@ -149,3 +149,11 @@ body {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Transparent green fade over the hero (top glow fading out downwards) */
+.hero-green-fade {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 85% 60% at 50% -5%, rgba(47, 213, 116, .30), rgba(47, 213, 116, .12) 45%, transparent 75%),
+    linear-gradient(to bottom, rgba(47, 213, 116, .14), transparent 55%);
+}
