@@ -41,7 +41,7 @@ const features = [
   {
     title: 'Compress',
     text: 'Shrink large PDFs down to an email-friendly size while keeping the pages looking crisp.',
-    icon: 'M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5M3 8l6 6M21 8l-6 6M3 16l6-6M21 16l-6-6',
+    img: '/img/compress-icon.svg',
   },
   {
     title: 'Sign documents',
@@ -209,7 +209,11 @@ const faqs = [
           {features.map((f, i) => (
             <article data-reveal data-reveal-delay={(i % 3) * 0.08} class="card p-7">
               <div class="icon-tile">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={f.icon} /></svg>
+                {f.img ? (
+                  <img src={f.img} alt="" width="34" height="34" aria-hidden="true" />
+                ) : (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={f.icon} /></svg>
+                )}
               </div>
               <h3 class="font-display mt-5 text-xl font-bold">{f.title}</h3>
               <p class="mt-2 leading-relaxed text-[#3d554a]">{f.text}</p>
