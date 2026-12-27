@@ -127,6 +127,7 @@ const faqs = [
           <a class="nav-link" href="#features">Features</a>
           <a class="nav-link" href="#convert">Convert</a>
           <a class="nav-link" href="#privacy">Privacy</a>
+          <a class="nav-link" href="#shortcuts">Shortcuts</a>
           <a class="nav-link" href="#faq">FAQ</a>
         </nav>
         <div class="flex items-center gap-3">
@@ -144,6 +145,7 @@ const faqs = [
           <a class="rounded-xl px-3 py-2.5 hover:bg-[#e9f9f0]" href="#features">Features</a>
           <a class="rounded-xl px-3 py-2.5 hover:bg-[#e9f9f0]" href="#convert">Convert</a>
           <a class="rounded-xl px-3 py-2.5 hover:bg-[#e9f9f0]" href="#privacy">Privacy</a>
+          <a class="rounded-xl px-3 py-2.5 hover:bg-[#e9f9f0]" href="#shortcuts">Shortcuts</a>
           <a class="rounded-xl px-3 py-2.5 hover:bg-[#e9f9f0]" href="#faq">FAQ</a>
           <a class="btn-primary mt-2 justify-center" href={DOWNLOAD} data-download>Download free for Windows</a>
         </div>
@@ -321,6 +323,71 @@ const faqs = [
             </li>
           ))}
         </ol>
+
+        <p data-reveal class="mx-auto mt-8 max-w-2xl text-center leading-relaxed text-[#3d554a]">
+          <strong class="text-[#10231b]">System requirements:</strong> Windows 10 or later, 64-bit.
+          If Windows shows a SmartScreen warning the first time, click <strong class="text-[#10231b]">More info → Run anyway</strong> —
+          PDFectly is new software, so Windows hasn't seen it before yet.
+        </p>
+      </section>
+
+      <!-- ================= SHORTCUTS ================= -->
+      <section id="shortcuts" class="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <p data-reveal class="text-sm font-bold uppercase tracking-[0.18em] text-[#07984b]">Keyboard shortcuts</p>
+          <h2 data-reveal class="font-display mt-3 text-3xl font-extrabold tracking-tight sm:text-[2.6rem] sm:leading-tight">
+            Fast, without the mouse
+          </h2>
+          <p data-reveal class="mt-4 text-lg text-[#3d554a]">
+            Every tool is one key away, and every change can be undone.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-5 lg:grid-cols-2">
+          <div data-reveal class="card p-7 sm:p-8">
+            <h3 class="font-display text-xl font-bold">General</h3>
+            <ul class="mt-5 divide-y divide-black/[0.06]">
+              {[
+                ['Ctrl + S', 'Save'],
+                ['Ctrl + Z', 'Undo'],
+                ['Ctrl + Y', 'Redo'],
+                ['Ctrl + P', 'Print'],
+                ['Ctrl + + / −', 'Zoom in / out'],
+                ['Ctrl + 0', 'Reset zoom to 100%'],
+                ['Delete', 'Delete selected annotation'],
+                ['Space / ← →', 'Slideshow next / previous'],
+                ['Esc', 'Close viewer · Exit slideshow'],
+              ].map(([keys, action]) => (
+                <li class="flex items-center justify-between gap-4 py-2.5">
+                  <span class="text-[#3d554a]">{action}</span>
+                  <span class="flex shrink-0 gap-1">{keys.split(' ').map((k) => k === '+' || k === '/' ? <span class="self-center text-sm text-[#3d554a]/60">{k}</span> : <kbd class="kbd">{k}</kbd>)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div data-reveal data-reveal-delay="0.08" class="card p-7 sm:p-8">
+            <h3 class="font-display text-xl font-bold">Tools</h3>
+            <ul class="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
+              {[
+                ['V', 'Select'], ['H', 'Hand'], ['E', 'Edit Text'], ['T', 'Add Text'],
+                ['I', 'Add Image'], ['B', 'Brush'], ['L', 'Link'], ['A', 'Attachment'],
+                ['C', 'Colour'], ['W', 'Watermark'], ['N', 'Page Number'], ['F', 'Header & Footer'],
+                ['S', 'Stamp'], ['G', 'Signature'],
+              ].map(([key, tool]) => (
+                <li class="flex items-center gap-3">
+                  <kbd class="kbd">{key}</kbd>
+                  <span class="text-[#3d554a]">{tool}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-6 leading-relaxed text-[#3d554a]">
+              Updates are built in too — open the <strong class="text-[#10231b]">Help</strong> tab and click{' '}
+              <strong class="text-[#10231b]">Check Updates</strong>, and PDFectly downloads, verifies and
+              installs the new version itself.
+            </p>
+          </div>
+        </div>
       </section>
 
       <!-- ================= FAQ ================= -->
@@ -399,6 +466,7 @@ const faqs = [
               <li><a class="transition hover:text-white" href="#features">Features</a></li>
               <li><a class="transition hover:text-white" href="#convert">Convert</a></li>
               <li><a class="transition hover:text-white" href="#privacy">Privacy</a></li>
+              <li><a class="transition hover:text-white" href="#shortcuts">Shortcuts</a></li>
               <li><a class="transition hover:text-white" href="#faq">FAQ</a></li>
             </ul>
           </nav>
