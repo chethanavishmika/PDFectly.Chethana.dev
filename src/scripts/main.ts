@@ -91,9 +91,9 @@ document.querySelectorAll<HTMLElement>('.faq-item').forEach((item) => {
 if (!reduceMotion) {
   // Hero entrance
   gsap.timeline({ defaults: { ease: 'power3.out' } })
-    .from('[data-hero]', { y: 28, autoAlpha: 0, duration: 0.9, stagger: 0.09 })
-    .from('#hero-shot', { y: 56, autoAlpha: 0, scale: 0.975, duration: 1.1 }, '-=0.55')
-    .from('.float-chip', { y: 16, autoAlpha: 0, scale: 0.9, duration: 0.7, stagger: 0.1, ease: 'back.out(1.8)' }, '-=0.6');
+    .fromTo('[data-hero]', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.09 })
+    .fromTo('#hero-shot', { y: 56, autoAlpha: 0, scale: 0.975 }, { y: 0, autoAlpha: 1, scale: 1, duration: 1.1 }, '-=0.55')
+    .fromTo('.float-chip', { y: 16, autoAlpha: 0, scale: 0.9 }, { y: 0, autoAlpha: 1, scale: 1, duration: 0.7, stagger: 0.1, ease: 'back.out(1.8)' }, '-=0.6');
 
   // Gentle idle float on hero chips
   gsap.utils.toArray<HTMLElement>('.float-chip').forEach((chip, i) => {
@@ -109,14 +109,14 @@ if (!reduceMotion) {
 
   // Scroll reveals — one level only (cards themselves, never their container too)
   gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-    gsap.from(el, {
-      y: 26,
-      autoAlpha: 0,
+    gsap.fromTo(el, { y: 26, autoAlpha: 0 }, {
+      y: 0,
+      autoAlpha: 1,
       duration: 0.85,
       ease: 'power3.out',
       delay: Number(el.dataset.revealDelay || 0),
       scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-      clearProps: 'transform,opacity,visibility',
+      clearProps: 'transform',
     });
   });
 
